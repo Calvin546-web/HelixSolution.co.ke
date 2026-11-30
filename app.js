@@ -242,6 +242,53 @@ if (paymentStatus === "success") {
   alert("Checkout was cancelled. Your cart is still available.");
 }
 
-displayProducts();
+displayProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("category").value;
+
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "All" || product.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  const container = document.getElementById("products");
+
+  if (filtered.length === 0) {
+    container.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+    <div class="product">
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          style="width:100%;height:180px;object-fit:contain;"
+        >
+      </div>
+
+      <div class="product-info">
+        <small>${product.category}</small>
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+
+        <div class="product-bottom">
+          <span class="price">${formatMoney(product.price)}</span>
+          <button class="add-btn" onclick="addToCart('${product.id}')">
+            Add +
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
 saveCart();
 renderCart();
