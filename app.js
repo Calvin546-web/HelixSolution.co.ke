@@ -1,15 +1,72 @@
 app.js
-
+ 
 const products = [
-  {id:"phone1",name:"Nova X Pro Smartphone",category:"Phones",price:699,icon:"📱",description:"Modern smartphone with advanced camera."},
-  {id:"laptop1",name:"UltraBook Laptop",category:"Computers",price:899,icon:"💻",description:"Powerful laptop for work and study."},
-  {id:"headphones1",name:"Wireless Headphones",category:"Audio",price:89,icon:"🎧",description:"Enjoy quality wireless audio."},
-  {id:"watch1",name:"Orbit Smart Watch",category:"Wearables",price:149,icon:"⌚",description:"Smart wearable for everyday use."},
-  {id:"tablet1",name:"Helix Tablet 11",category:"Computers",price:429,icon:"📟",description:"Portable tablet for entertainment."},
-  {id:"speaker1",name:"Bluetooth Speaker",category:"Audio",price:59,icon:"🔊",description:"Portable wireless sound system."},
-  {id:"power1",name:"Power Bank 20000mAh",category:"Accessories",price:49,icon:"🔋",description:"Portable power for your devices."},
-  {id:"charger1",name:"USB-C Fast Charger",category:"Accessories",price:29,icon:"🔌",description:"Fast charging for compatible devices."}
+  {
+    id: "phone1",
+    name: "Nova X Pro Smartphone",
+    category: "Phones",
+    price: 699,
+    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600",
+    description: "Modern smartphone with advanced camera."
+  },
+  {
+    id: "laptop1",
+    name: "UltraBook Laptop",
+    category: "Computers",
+    price: 899,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    description: "Powerful laptop for work and study."
+  },
+  {
+    id: "headphones1",
+    name: "Wireless Headphones",
+    category: "Audio",
+    price: 89,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+    description: "Enjoy quality wireless audio."
+  },
+  {
+    id: "watch1",
+    name: "Orbit Smart Watch",
+    category: "Wearables",
+    price: 149,
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+    description: "Smart wearable for everyday use."
+  },
+  {
+    id: "tablet1",
+    name: "Helix Tablet 11",
+    category: "Computers",
+    price: 429,
+    image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
+    description: "Portable tablet for entertainment."
+  },
+  {
+    id: "speaker1",
+    name: "Bluetooth Speaker",
+    category: "Audio",
+    price: 59,
+    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+    description: "Portable wireless sound system."
+  },
+  {
+    id: "power1",
+    name: "Power Bank 20000mAh",
+    category: "Accessories",
+    price: 49,
+    image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600",
+    description: "Portable power for your devices."
+  },
+  {
+    id: "charger1",
+    name: "USB-C Fast Charger",
+    category: "Accessories",
+    price: 29,
+    image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600",
+    description: "Fast charging for compatible devices."
+  }
 ];
+
 
 let cart = JSON.parse(localStorage.getItem("helixCart") || "{}");
 
